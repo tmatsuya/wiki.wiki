@@ -365,7 +365,7 @@ listening on eth1, link-type EN10MB (Ethernet), capture size 65535 bytes
 
 ＜図9　tcpdumpの結果＞
 
-### 4-3. FCSを考慮したパケット送信
+### 4-3. FCS (Frame Check Sequence)を考慮したパケット送信
 
 ```verilog
 reg crc_init = 1'b0;
