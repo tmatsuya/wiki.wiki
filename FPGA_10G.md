@@ -20,7 +20,7 @@ SFP+モジュールとFPGAの接続は，[SERDES (SERializer/DESerializer)](http
 SFP+ モジュールの標準仕様については[SFF-8431](ftp://ftp.seagate.com/sff/SFF-8431.PDF)をご覧ください．
 
 モジュール内にあるROMはベンダーや各種物理情報が記載されています
-ROMの内容については，[SFP+ モジュール内ROMについて](https://github.com/tmatsuya/wiki/wiki/SFP---ROM)をご覧ください．
+ROMの内容については，[SFP+ モジュール内ROMについて](https://github.com/tmatsuya/wiki/wiki/SFP ROM)をご覧ください．
 
 
 ### 1-2. 10G PCS/PMAコア
