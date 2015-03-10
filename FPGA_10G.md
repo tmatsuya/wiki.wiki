@@ -477,3 +477,26 @@ make flash
 ```
 
 ＜図16　Flash ROMへの書き込み＞
+
+### 5-6. パケット送信動作確認
+
+```bash
+$ sudo tcpdump -i eth1 -n 
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on eth1, link-type EN10MB (Ethernet), capture size 65535 bytes
+22:05:41.588606 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:41.688608 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:41.788607 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:41.888607 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:41.988607 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:42.088607 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:42.188607 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:42.288607 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+22:05:42.388608 IP 192.168.1.101.discard > 192.168.2.102.discard: UDP, length 22
+```
+
+＜図17　パケット送信データのtcpdump＞
+
+### 5-7. パケット受信動作確認
+
+
