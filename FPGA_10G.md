@@ -530,4 +530,4 @@ endcase
 
 ![](https://github.com/tmatsuya/wiki/blob/master/figs/xgmii_recv_test.jpg)
 
-＜写真4　フレームタイプ１バイト目を指定し表示＞
+＜写真4　フレームタイプ１バイト目を指定(DIPSWが1100)し08Hを表示(LEDが0000 1000)＞
