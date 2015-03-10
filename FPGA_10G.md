@@ -504,6 +504,8 @@ listening on eth1, link-type EN10MB (Ethernet), capture size 65535 bytes
 例えば，DIPスイッチを"1100"と指定した場合は，16進数のC (case文上では4'hc)にあたるので，
 フレームタイプの先頭1バイトがLEDに表示されます．
 
+写真4が，実行写真で，フレームタイプの先頭が16進数の08 を表示しています． (IPv4のフレームタイプは 0800Hです)
+
 ```verilog
 case (dipsw[3:0])
 	4'h0: led_r <= rx_mac_dst[47:40];
@@ -524,4 +526,8 @@ case (dipsw[3:0])
 endcase
 ```
 
-＜図17　パケット送信データのtcpdump＞
+＜図17　DIPスイッチに対応したパケット位置＞
+
+![](https://github.com/tmatsuya/wiki/blob/master/figs/xgmii_recv_test.jpg)
+
+＜写真4　フレームタイプ１バイト目を指定し表示＞
