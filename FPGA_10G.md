@@ -499,4 +499,29 @@ listening on eth1, link-type EN10MB (Ethernet), capture size 65535 bytes
 
 ### 5-7. パケット受信動作確認
 
+最後に受信したパケットの任意の位置をLEDで表示します．
+任意の位置は，4つあるDIPスイッチの内容が，図17のcase節に対応したものです．
+例えば，DIPスイッチを"1100"と指定した場合は，16進数のC (case文上では4'hc)にあたるので，
+フレームタイプの先頭1バイトがLEDに表示されます．
 
+```verilog
+case (dipsw[3:0])
+	4'h0: led_r <= rx_mac_dst[47:40];
+	4'h1: led_r <= rx_mac_dst[39:32];
+	4'h2: led_r <= rx_mac_dst[31:24];
+	4'h3: led_r <= rx_mac_dst[23:16];
+	4'h4: led_r <= rx_mac_dst[15: 8];
+	4'h5: led_r <= rx_mac_dst[ 7: 0];
+	4'h6: led_r <= rx_mac_src[47:40];
+	4'h7: led_r <= rx_mac_src[39:32];
+	4'h8: led_r <= rx_mac_src[31:24];
+	4'h9: led_r <= rx_mac_src[23:16];
+	4'ha: led_r <= rx_mac_src[15: 8];
+	4'hb: led_r <= rx_mac_src[ 7: 0];
+	4'hc: led_r <= rx_ftype[15: 8];
+	4'hd: led_r <= rx_ftype[ 7: 0];
+	default: led_r <= 8'h00;
+endcase
+```
+
+＜図17　パケット送信データのtcpdump＞
