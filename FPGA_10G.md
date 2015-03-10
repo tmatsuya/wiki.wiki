@@ -389,13 +389,12 @@ txd[60],txd[61],txd[62],txd[63]
 }),	// 64bit
 	.crc_out(crc64_out)	// 32bit
 );
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜〜
 	TX_FCS: begin
 		{txc, txd} <= {8'hf0, 32'h07_07_07_fd, crc64_outrev[7:0], crc64_outrev[15:8], crc64_outrev[23:16], crc64_outrev[31:24]};
 		gap_count <= inter_frame_gap - 32'd1;
 		tx_state <= TX_GAP;
 	end
-
 ```
 
 ＜図10　パケット送信(FCS計算)＞
