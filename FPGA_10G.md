@@ -368,6 +368,33 @@ listening on eth1, link-type EN10MB (Ethernet), capture size 65535 bytes
 ### 4-3. FCSを考慮したパケット送信
 
 ```verilog
+reg crc_init = 1'b0;
+wire crc_data_en;
+assign crc_data_en = ~crc_init;
+wire [31:0] crc64_out, crc64_outrev;
+assign crc64_outrev = ~{crc64_out[24],crc64_out[25],crc64_out[26],crc64_out[27],crc64_out[28],crc64_out[29],crc64_out[30],crc64_out[31], crc64_out[16],crc64_out[17],crc64_out[18],crc64_out[19],crc64_out[20],crc64_out[21],crc64_out[22],crc64_out[23], crc64_out[ 8],crc64_out[ 9],crc64_out[10],crc64_out[11],crc64_out[12],crc64_out[13],crc64_out[14],crc64_out[15], crc64_out[ 0],crc64_out[ 1],crc64_out[ 2],crc64_out[ 3],crc64_out[ 4],crc64_out[ 5],crc64_out[ 6],crc64_out[ 7]};
+
+crc32_d64 crc32_d64_inst (
+	.rst(crc_init),
+	.clk(~xgmii_clk),
+	.crc_en(crc_data_en),
+	.data_in({
+txd[00],txd[01],txd[02],txd[03],txd[04],txd[05],txd[06],txd[07],txd[08],txd[09],
+txd[10],txd[11],txd[12],txd[13],txd[14],txd[15],txd[16],txd[17],txd[18],txd[19],
+txd[20],txd[21],txd[22],txd[23],txd[24],txd[25],txd[26],txd[27],txd[28],txd[29],
+txd[30],txd[31],txd[32],txd[33],txd[34],txd[35],txd[36],txd[37],txd[38],txd[39],
+txd[40],txd[41],txd[42],txd[43],txd[44],txd[45],txd[46],txd[47],txd[48],txd[49],
+txd[50],txd[51],txd[52],txd[53],txd[54],txd[55],txd[56],txd[57],txd[58],txd[59],
+txd[60],txd[61],txd[62],txd[63]
+}),	// 64bit
+	.crc_out(crc64_out)	// 32bit
+);
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+	TX_FCS: begin
+		{txc, txd} <= {8'hf0, 32'h07_07_07_fd, crc64_outrev[7:0], crc64_outrev[15:8], crc64_outrev[23:16], crc64_outrev[31:24]};
+		gap_count <= inter_frame_gap - 32'd1;
+		tx_state <= TX_GAP;
+	end
 
 ```
 
@@ -377,7 +404,30 @@ listening on eth1, link-type EN10MB (Ethernet), capture size 65535 bytes
 
 
 ```verilog
-
+	RX_DATA: begin
+		rx_counter <= rx_counter + 10'h1;
+		if (xgmii_rxc2 == 8'hff) begin
+			rx_state <= RX_IDLE;
+		end else begin
+			case (rx_counter)
+			10'h00: begin
+				rx_mac_dst[47:40] <= xgmii_rxd2[ 7: 0];// Ethernet hdr: Dest MAC
+				rx_mac_dst[39:32] <= xgmii_rxd2[15: 8];
+				rx_mac_dst[31:24] <= xgmii_rxd2[23:16];
+				rx_mac_dst[23:16] <= xgmii_rxd2[31:24];
+				rx_mac_dst[15: 8] <= xgmii_rxd2[39:32];
+				rx_mac_dst[ 7: 0] <= xgmii_rxd2[47:40];
+				rx_mac_src[47:40] <= xgmii_rxd2[55:48];// Ethernet hdr: Src  MAC
+				rx_mac_src[39:32] <= xgmii_rxd2[63:56];
+			end
+			10'h01: begin
+				rx_mac_src[31:24] <= xgmii_rxd2[ 7: 0];
+				rx_mac_src[23:16] <= xgmii_rxd2[15: 8];
+				rx_mac_src[15: 8] <= xgmii_rxd2[23:16];
+				rx_mac_src[ 7: 0] <= xgmii_rxd2[31:24];
+				rx_ftype[15:8]    <= xgmii_rxd2[39:32];// Ethrenet hdr: Frame Type
+				rx_ftype[ 7:0]    <= xgmii_rxd2[47:40];
+			end
 ```
 
 ＜図11　パケット受信＞
