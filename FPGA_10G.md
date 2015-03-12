@@ -50,14 +50,13 @@ FPGAで使う場合は，（設計に余裕を持たせるため？に）クロ�
 このウェブページでは前者の32ビット幅で312.5MHz動作させるものをXGMII (32ビット版），
 後者の64ビット幅で156.25MHz動作させるものをXGMII (64ビット版）と以後呼び，
 特にビット幅の記述がなければ，64ビット版のXGMIIについて解説します．
-図2についても，64ビット版で記述してあります．
 
 XGMIIの標準仕様については，[IEEE P802.3ae 10 Gigabit Ethernet Task Force XGMII Update](http://grouper.ieee.org/groups/802/3/ae/public/jul00/frazier_1_0700.pdf)をご覧ください．
 
 
 ![](https://github.com/tmatsuya/wiki/blob/master/figs/xgmii.png)
 
-＜図2　XGMIIインターフェイス (64 bit)＞
+＜図2　XGMIIインターフェイス (32 bit)＞
 
 ### 2-1. XGMII_RXD/TXD と XGMII_RXC/TXC について
 
