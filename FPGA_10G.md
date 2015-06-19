@@ -49,11 +49,10 @@ PCS provides encoding, decoding 64b/66b, XGMII (10 Gigabit Media Independent Int
 PMA (Physical Medium Attachment) は，SFP+モジュール側シリアル(TD/RD)とパラレルの変換を，
 PCS (Physical Coding Sublayer) は，64b/66bの符号化，復号化を行い，FPGAやASIC内のロジックに対して XGMII (10 Gigabit Media Independent Interface)とMDIO (Management Data Input Output)を提供します．
 
-### 1-3. ユーザーロジック
+### 1-3. User logic/ユーザーロジック
 
 多くのユーザーロジックでは，FIFOやバスをインターフェイスとするMAC (Media Access Control) コアを経由して，
 パケットの送信，受信の指示が行われることが多いですが，本チュートリアルでは XGMII 経由で行います．
-
 
 ## 2. XGMII (10 Gigabit Media Independent Interface)
 
