@@ -2,7 +2,6 @@
 #FPGAで10G Ethernet (XGMIIの勉強)
 
 ## 1. Abstract
-## 1. 概要
 
 Figure 1 shows the whole, I will show optical connector, SFP+ module, PCS/PMA core on FPGA and user logic circuit from the right.
 I will explain them from the right.
