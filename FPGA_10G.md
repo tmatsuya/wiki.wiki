@@ -1,4 +1,5 @@
 #FPGAで10G Ethernet (XGMIIの勉強)
+#10G Ethernet by FPGA (study of XGMII)
 
 ## 1. 概要
 
