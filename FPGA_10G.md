@@ -12,11 +12,13 @@ I will explain them from the right.
 
 ![](https://github.com/tmatsuya/wiki/blob/master/figs/10g_fpga_sfpp.png)
 
+＜Figure1　Block＞
 ＜図1　全体図＞
 
 
 ![](https://github.com/tmatsuya/wiki/blob/master/figs/sfpp_lc.jpg)
 
+＜Picture1　SFP+module(left)とFiber LC connector(right)＞
 ＜写真1　SFP+モジュール(左)と光LCコネクタ(右)＞
 
 ### 1-1. SFP+モジュール
