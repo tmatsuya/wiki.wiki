@@ -41,8 +41,11 @@ SFP+ モジュールの標準仕様については[SFF-8431](ftp://ftp.seagate.c
 ROMの内容については，[SFP+ モジュール内ROMについて](https://github.com/tmatsuya/wiki/wiki/SFP ROM)をご覧ください．
 
 
-### 1-2. 10G PCS/PMAコア
+### 1-2. 10G PCS/PMA Core
 
+PMA provides converting parallel into serial and serial into parallel.
+PCS provides encoding, decoding 64b/66b, XGMII (10 Gigabit Media Independent Interface) I/F and MDIO (Management Data Input Output) I/F. 
+  
 PMA (Physical Medium Attachment) は，SFP+モジュール側シリアル(TD/RD)とパラレルの変換を，
 PCS (Physical Coding Sublayer) は，64b/66bの符号化，復号化を行い，FPGAやASIC内のロジックに対して XGMII (10 Gigabit Media Independent Interface)とMDIO (Management Data Input Output)を提供します．
 
