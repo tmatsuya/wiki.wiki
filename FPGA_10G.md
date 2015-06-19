@@ -22,7 +22,13 @@ I will explain them from the right.
 
 ＜写真1　SFP+モジュール(左)と光LCコネクタ(右)＞
 
-### 1-1. SFP+モジュール
+### 1-1. SFP+ module
+
+A SFP+ module and FPGA are connected by SERDES and I2C.
+SERDES is used for transmitting ethernet packet.
+I2C is used for getting information about module.
+As for standard specific of SFP+ module, please refer to [SFF-8431](ftp://ftp.seagate.com/sff/SFF-8431.PDF).
+
 SFP+モジュールとFPGAの接続は，[SERDES (SERializer/DESerializer)](http://en.wikipedia.org/wiki/SerDes)と[I2C 通信](http://ja.wikipedia.org/wiki/I2C)によって行われ，
 イサーネットパケットの送受信用にSERDES，モジュールに関する情報の取得用にI2Cを使います．
 SFP+ モジュールの標準仕様については[SFF-8431](ftp://ftp.seagate.com/sff/SFF-8431.PDF)をご覧ください．
