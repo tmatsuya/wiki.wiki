@@ -51,6 +51,8 @@ PCS (Physical Coding Sublayer) は，64b/66bの符号化，復号化を行い，
 
 ### 1-3. User logic/ユーザーロジック
 
+Some user logics.
+
 多くのユーザーロジックでは，FIFOやバスをインターフェイスとするMAC (Media Access Control) コアを経由して，
 パケットの送信，受信の指示が行われることが多いですが，本チュートリアルでは XGMII 経由で行います．
 
